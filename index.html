@@ -1,0 +1,320 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kuis PJOK Kelas 9</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: satu kolom terpusat, kartu soal, panel daftar soal yang bisa dibuka-tutup */
+:root{
+  --bg:#F3F6F2; --surface:#FFFFFF; --ink:#18241D; --muted:#5B6A60; --line:#D7DFD8;
+  --clay:#C8553D; --clay-soft:#FBE7E1; --go:#1F9D55; --go-ink:#FFFFFF; --go-soft:#E2F5EA;
+  --bad:#D13B3B; --bad-soft:#FCE6E6; --doubt:#E3A008; --doubt-soft:#FFF4D6; --blue:#2563B8; --blue-soft:#E6EEFA;
+  --f-display:"Lexend",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111814; --surface:#1A231E; --ink:#E7EFE9; --muted:#9FB0A5; --line:#2E3B33;
+  --clay:#E87A60; --clay-soft:#3A2420; --go:#2DBA6B; --go-ink:#06140C; --go-soft:#173525;
+  --bad:#F06B6B; --bad-soft:#3B1E1E; --doubt:#F2BC3D; --doubt-soft:#3A2F12; --blue:#6EA4F0; --blue-soft:#1C2A40; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111814; --surface:#1A231E; --ink:#E7EFE9; --muted:#9FB0A5; --line:#2E3B33;
+  --clay:#E87A60; --clay-soft:#3A2420; --go:#2DBA6B; --go-ink:#06140C; --go-soft:#173525;
+  --bad:#F06B6B; --bad-soft:#3B1E1E; --doubt:#F2BC3D; --doubt-soft:#3A2F12; --blue:#6EA4F0; --blue-soft:#1C2A40; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lane{height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--clay) 0 46px,transparent 46px 52px);opacity:.85;margin-bottom:18px}
+/* start */
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);font-weight:700}
+.start h1{font-size:30px;margin:6px 0 4px}
+.start .sub{color:var(--muted);margin:0 0 18px}
+.mat{display:grid;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.mat li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.mat .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--clay-soft);color:var(--clay);font-weight:700;display:grid;place-items:center;font-family:var(--f-display)}
+.mat b{display:block}
+.mat span{color:var(--muted);font-size:13.5px}
+.info{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.btn-go{display:block;width:100%;background:var(--go);color:var(--go-ink);border:0;border-radius:12px;padding:15px;font-size:18px;font-weight:700;font-family:var(--f-display);letter-spacing:.04em}
+.btn-go:hover{filter:brightness(1.06)}
+/* quiz */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.top .meta{color:var(--muted);font-size:13.5px}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;background:var(--go);width:0;transition:width .25s}
+.linkbtn{background:none;border:0;color:var(--blue);font-weight:600;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:7px;margin:0 0 14px}
+.cell{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 0 5px;text-align:center;line-height:1.15}
+.cell .num{display:block;font-weight:700;font-size:14px}
+.cell .ans{display:block;font-size:12px;color:var(--muted);min-height:14px}
+.cell.answered{background:var(--blue-soft);border-color:var(--blue)}
+.cell.doubt{background:var(--doubt-soft);border-color:var(--doubt)}
+.cell.ok{background:var(--go-soft);border-color:var(--go)}
+.cell.no{background:var(--bad-soft);border-color:var(--bad)}
+.cell.cur{outline:2px solid var(--ink);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin:-4px 0 14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--clay-soft);color:var(--clay);margin-bottom:10px}
+.qtext{font-size:17px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:11px 13px}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.opt.sel .l{background:var(--blue);border-color:var(--blue);color:var(--surface)}
+.opt.right{border-color:var(--go);background:var(--go-soft)}
+.opt.right .l{background:var(--go);border-color:var(--go);color:var(--surface)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .l{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.opt[disabled]{cursor:default}
+.feedback{margin-top:14px;border-radius:10px;padding:13px 15px;border:1px solid}
+.feedback.ok{background:var(--go-soft);border-color:var(--go)}
+.feedback.no{background:var(--bad-soft);border-color:var(--bad)}
+.feedback h3{font-size:16px;margin-bottom:4px}
+.feedback.ok h3{color:var(--go)} .feedback.no h3{color:var(--bad)}
+.feedback p{margin:4px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.b{border-radius:10px;padding:10px 14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600}
+.b[disabled]{opacity:.45;cursor:not-allowed}
+.b.doubt.on{background:var(--doubt-soft);border-color:var(--doubt)}
+.b.check{background:var(--blue);border-color:var(--blue);color:var(--surface)}
+.b.finish{background:var(--clay);border-color:var(--clay);color:var(--surface);margin-left:auto}
+.spacer{flex:1}
+.warn{margin-top:14px;padding:13px 15px;border-radius:10px;background:var(--doubt-soft);border:1px solid var(--doubt)}
+.warn .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* result */
+.score{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 6px}
+.stat{flex:1 1 130px;border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font-family:var(--f-display);font-size:26px;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.ok b{color:var(--go)} .stat.no b{color:var(--bad)}
+.topic{border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-top:10px}
+.topic .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%}
+.topic ul{margin:6px 0 0;padding-left:18px}
+.topic li{margin:2px 0}
+.rv{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.rv.ok{border-left-color:var(--go)} .rv.no{border-left-color:var(--bad)} .rv.skip{border-left-color:var(--doubt)}
+.rv .q{font-weight:600;margin:2px 0 6px}
+.rv .small{font-size:13.5px;color:var(--muted)}
+.rv .exp{margin-top:6px;font-size:14px}
+.status{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.status.ok{color:var(--go)} .status.no{color:var(--bad)} .status.skip{color:var(--doubt)}
+section+section{margin-top:22px}
+h2{font-size:20px}
+@media (max-width:480px){.start h1{font-size:25px}.qtext{font-size:16px}.b{padding:9px 11px}.b.finish{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <!-- HALAMAN AWAL -->
+  <div id="startView" class="card start">
+    <div class="lane"></div>
+    <div class="eyebrow">Latihan Sumatif Akhir Semester</div>
+    <h1>Kuis PJOK Kelas 9 SMP</h1>
+    <p class="sub">Pendidikan Jasmani, Olahraga, dan Kesehatan &middot; Semester 1</p>
+    <p style="margin:0 0 10px;font-weight:600">Materi yang diujikan pada tes akhir semester:</p>
+    <ul class="mat">
+      <li><span class="n">1</span><div><b>Permainan Tradisional</b><span>Pengertian, macam-macam, petak umpet, pecah piring (jinoboy), gobak sodor, betengan</span></div></li>
+      <li><span class="n">2</span><div><b>Lari Estafet</b><span>Jarak, tongkat, cara memberi &amp; menerima, start, zona pergantian, lintasan, diskualifikasi</span></div></li>
+      <li><span class="n">3</span><div><b>Permainan Bola Kasti</b><span>Teknik dasar, teknik melempar, lapangan &amp; posisi pemain, nilai, pergantian</span></div></li>
+      <li><span class="n">4</span><div><b>Lempar Lembing</b><span>Pengertian, teknik dasar, ukuran lembing, gaya pegangan, peraturan, alat</span></div></li>
+    </ul>
+    <div class="info">
+      <span class="chip">50 soal pilihan ganda</span>
+      <span class="chip">Tanpa batas waktu</span>
+      <span class="chip">Tekan "Cek Jawaban" untuk melihat benar/salah dan pembahasan</span>
+    </div>
+    <button id="startBtn" class="btn-go" type="button">MULAI</button>
+  </div>
+
+  <!-- HALAMAN SOAL -->
+  <div id="quizView" hidden>
+    <div class="top">
+      <div><strong>Kuis PJOK Kelas 9</strong> <span class="meta" id="metaCount"></span></div>
+      <button class="linkbtn" id="toggleList" type="button" aria-expanded="false">Daftar Soal</button>
+    </div>
+    <div class="progress"><i id="prog"></i></div>
+    <div id="listPanel" hidden>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span><i style="background:var(--surface)"></i>Belum dijawab</span>
+        <span><i style="background:var(--blue-soft);border-color:var(--blue)"></i>Dipilih, belum dicek</span>
+        <span><i style="background:var(--doubt-soft);border-color:var(--doubt)"></i>Ragu-ragu</span>
+        <span><i style="background:var(--go-soft);border-color:var(--go)"></i>Benar</span>
+        <span><i style="background:var(--bad-soft);border-color:var(--bad)"></i>Salah</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <p class="qtext" id="qText"></p>
+      <div class="opts" id="opts"></div>
+      <div id="fb"></div>
+      <div class="actions">
+        <button class="b" id="prevBtn" type="button">&larr; Sebelumnya</button>
+        <button class="b doubt" id="doubtBtn" type="button">Ragu-ragu</button>
+        <button class="b check" id="checkBtn" type="button">Cek Jawaban</button>
+        <button class="b" id="nextBtn" type="button">Berikutnya &rarr;</button>
+        <button class="b finish" id="finishBtn" type="button">Selesai</button>
+      </div>
+      <div id="warn"></div>
+    </div>
+  </div>
+
+  <!-- HALAMAN HASIL -->
+  <div id="resultView" hidden></div>
+</div>
+
+<script>
+const T={trad:"Permainan Tradisional",est:"Lari Estafet",kas:"Bola Kasti",lem:"Lempar Lembing"};
+/* Jawaban benar selalu ditulis di posisi pertama (a), lalu diacak tetap per soal */
+const Q=[
+// ===== PERMAINAN TRADISIONAL =====
+{t:"trad",q:"Menurut catatan, permainan tradisional adalah ....",o:["Permainan yang dimainkan di suatu daerah dengan kebudayaan dan adat istiadat daerah tersebut","Permainan modern yang dipertandingkan secara internasional","Permainan yang hanya boleh dimainkan oleh orang dewasa","Permainan yang memerlukan alat elektronik dan lapangan standar"],e:"Permainan tradisional adalah permainan yang dimainkan di suatu daerah sesuai kebudayaan dan adat istiadat daerah tersebut. Permainan ini diwariskan turun-temurun, aturannya sederhana, dan alatnya mudah didapat."},
+{t:"trad",q:"Berikut ini yang BUKAN termasuk permainan tradisional adalah ....",o:["Bola basket","Egrang","Congklak","Engklek"],e:"Egrang, congklak, dan engklek termasuk macam-macam permainan tradisional di catatan. Bola basket adalah olahraga permainan bola besar modern dengan peraturan internasional."},
+{t:"trad",q:"Perhatikan daftar berikut: (1) kelereng, (2) bentik, (3) bulu tangkis, (4) lompat tali, (5) layangan. Yang termasuk permainan tradisional ditunjukkan oleh nomor ....",o:["1, 2, 4, dan 5","1, 2, 3, dan 4","2, 3, 4, dan 5","1, 3, 4, dan 5"],e:"Kelereng, bentik, lompat tali, dan layangan tercantum dalam daftar permainan tradisional di catatan. Bulu tangkis adalah olahraga modern, jadi jawabannya 1, 2, 4, dan 5."},
+{t:"trad",q:"Peraturan dalam permainan tradisional umumnya ditentukan berdasarkan ....",o:["Kesepakatan para pemain","Keputusan federasi internasional","Undang-undang negara","Aturan pertandingan Olimpiade"],e:"Aturan permainan tradisional sederhana dan biasanya dibuat berdasarkan kesepakatan pemain, sehingga bisa berbeda antardaerah."},
+{t:"trad",q:"Manfaat sosial yang diperoleh dari bermain permainan tradisional secara berkelompok adalah ....",o:["Melatih kerja sama dan sportivitas","Menambah tinggi badan","Melatih kemampuan berenang","Meningkatkan kemampuan mengetik"],e:"Selain melatih fisik (kecepatan, kelincahan, daya tahan), permainan tradisional melatih kerja sama, sportivitas, kejujuran, dan ikut melestarikan budaya."},
+{t:"trad",q:"Dalam permainan petak umpet, cara menentukan siapa yang menjadi penjaga adalah dengan ....",o:["Hompimpa atau suit","Lomba lari 100 meter","Ditunjuk oleh wasit","Melempar koin ke tiang"],e:"Pemain berkumpul lalu melakukan hompimpa dan/atau suit. Yang kalah menjadi penjaga (pencari)."},
+{t:"trad",q:"Pada permainan petak umpet, pemain yang bersembunyi dinyatakan selamat apabila ....",o:["Berhasil menyentuh tempat jaga lebih dulu daripada penjaga","Bersembunyi paling jauh dari tempat jaga","Tidak ditemukan selama 1 menit","Berhasil menyentuh penjaga"],e:"Pemain yang lari menyentuh tempat jaga (benteng/\"hong\") lebih dulu daripada penjaga dinyatakan selamat."},
+{t:"trad",q:"Dalam petak umpet, pemain yang pertama kali tertangkap pada putaran tersebut akan ....",o:["Menjadi penjaga pada putaran berikutnya","Langsung keluar dari permainan selamanya","Mendapat nilai tambahan","Boleh memilih tempat jaga baru"],e:"Aturan petak umpet: pemain yang pertama tertangkap menjadi penjaga pada putaran berikutnya."},
+{t:"trad",q:"Alat yang digunakan dalam permainan pecah piring (jinoboy/boy-boyan) adalah ....",o:["Bola dan tumpukan pecahan genting/batu pipih","Tongkat dan gawang kecil","Raket dan kok","Tali panjang dan kapur"],e:"Pecah piring memakai bola (kasti/karet/plastik) dan 5–10 pecahan genting atau batu pipih yang disusun bertumpuk."},
+{t:"trad",q:"Dalam permainan pecah piring, setelah tumpukan genting berhasil dirobohkan, tugas regu pelempar adalah ....",o:["Menyusun kembali tumpukan genting tanpa terkena lemparan bola","Menangkap bola sebanyak-banyaknya","Berlari mengelilingi lapangan","Menjaga tumpukan genting agar tidak disentuh lawan"],e:"Regu pelempar harus menyusun kembali tumpukan genting. Bila berhasil, mereka berseru \"boy!\" dan mendapat nilai."},
+{t:"trad",q:"Pemain regu pelempar dalam permainan pecah piring dinyatakan mati apabila ....",o:["Terkena lemparan bola dari regu penjaga","Berhasil menyusun genting","Berseru \"boy!\"","Berlari keluar dari garis lempar"],e:"Regu penjaga berusaha melempar bola mengenai badan pemain lawan. Pemain yang terkena lemparan bola dinyatakan mati (keluar)."},
+{t:"trad",q:"Ukuran lapangan permainan gobak sodor adalah ....",o:["15 m × 9 m","18 m × 9 m","20 m × 10 m","12 m × 6 m"],e:"Lapangan gobak sodor (hadang) berukuran 15 m × 9 m dan dibagi menjadi 6 petak, masing-masing 5 m × 4,5 m."},
+{t:"trad",q:"Dalam permainan gobak sodor, penjaga yang bertugas menjaga garis tengah yang membujur disebut ....",o:["Sodor","Kapten","Pelambung","Libero"],e:"Satu regu terdiri atas 5 penjaga: 4 penjaga garis melintang dan 1 penjaga garis tengah membujur yang disebut sodor."},
+{t:"trad",q:"Regu penyerang dalam gobak sodor mendapat nilai apabila ....",o:["Pemain berhasil sampai garis belakang lalu kembali melewati garis depan tanpa tersentuh penjaga","Pemain berhasil menyentuh penjaga","Pemain berdiri di garis tengah","Pemain keluar dari batas lapangan"],e:"Penyerang harus menembus sampai garis belakang dan kembali lagi ke garis depan tanpa tersentuh. Setiap keberhasilan bernilai 1."},
+{t:"trad",q:"Sebuah regu dinyatakan menang dalam permainan betengan apabila ....",o:["Salah satu pemainnya berhasil menyentuh benteng lawan","Semua pemainnya bersembunyi","Berhasil menyusun genting","Paling cepat sampai garis finis"],e:"Tujuan betengan adalah menguasai benteng lawan. Regu menang bila pemainnya menyentuh benteng lawan sambil berseru \"benteng!\" (atau menawan semua lawan)."},
+// ===== LARI ESTAFET =====
+{t:"est",q:"Lari estafet merupakan cabang olahraga atletik nomor lari yang dimainkan secara ....",o:["Beregu/berkelompok","Perorangan","Berpasangan putra-putri","Bergantian dengan bola"],e:"Menurut catatan, lari estafet adalah cabang olahraga atletik nomor lari yang dimainkan secara beregu (berkelompok). Satu regu terdiri atas 4 pelari."},
+{t:"est",q:"Jumlah pelari dalam satu regu lari estafet 4 × 100 m adalah ....",o:["4 orang","3 orang","5 orang","6 orang"],e:"Angka 4 pada \"4 × 100 m\" menunjukkan 4 pelari, masing-masing menempuh 100 m."},
+{t:"est",q:"Berikut ini jarak dalam lari estafet sesuai catatan, KECUALI ....",o:["6 × 60 m","4 × 400 m","5 × 80 m","8 × 50 m"],e:"Jarak di catatan: 4 × 100 m, 4 × 400 m, 5 × 80 m, 8 × 50 m, dan 10 × 10 m. Jarak 6 × 60 m tidak tercantum."},
+{t:"est",q:"Panjang tongkat estafet menurut catatan adalah ....",o:["± 30 cm","± 50 cm","± 15 cm","± 1 m"],e:"Panjang tongkat estafet sekitar 30 cm (peraturan: 28–30 cm, diameter ± 4 cm, berat minimal 50 gram)."},
+{t:"est",q:"Cara memegang tongkat estafet yang benar adalah pada bagian ....",o:["Ujung bawah tongkat","Tengah tongkat","Ujung atas tongkat","Seluruh tongkat digenggam dua tangan"],e:"Tongkat dipegang pada ujung bawah agar ujung atasnya mudah diterima oleh pelari berikutnya."},
+{t:"est",q:"Jika tongkat estafet diberikan dari atas, maka telapak tangan penerima menghadap ke ....",o:["Atas","Bawah","Samping kanan","Depan"],e:"Pada cara memberi dari atas, telapak tangan penerima menghadap ke atas, lalu tongkat diletakkan dari atas ke bawah."},
+{t:"est",q:"Jika tongkat estafet diberikan dari bawah, maka telapak tangan penerima menghadap ke ....",o:["Bawah","Atas","Belakang","Samping kiri"],e:"Pada cara memberi dari bawah, telapak tangan penerima menghadap ke bawah (ibu jari dan jari lain membentuk huruf V terbalik), lalu tongkat diayunkan dari bawah ke atas."},
+{t:"est",q:"Start yang digunakan pelari pertama (pelari I) dalam lari estafet adalah ....",o:["Start jongkok","Start melayang","Start berdiri tanpa aba-aba","Start duduk"],e:"Pelari I menggunakan start jongkok dan membawa tongkat di tangan kanan. Pelari II, III, dan IV menggunakan start melayang."},
+{t:"est",q:"Pelari I membawa tongkat dengan tangan kanan. Tongkat diterima pelari II dengan tangan ....",o:["Kiri","Kanan","Kedua tangan","Bebas sesuai keinginan"],e:"Perpindahan tongkat bergantian: pelari I tangan kanan → pelari II tangan kiri → pelari III tangan kanan → pelari IV tangan kiri."},
+{t:"est",q:"Pergantian tongkat estafet harus dilakukan di dalam ....",o:["Zona pergantian","Garis start","Lapangan tengah","Lintasan pelari lain"],e:"Tongkat wajib berpindah di dalam zona pergantian (20 m, didahului zona awalan 10 m; aturan terbaru 30 m). Pergantian di luar zona menyebabkan diskualifikasi."},
+{t:"est",q:"Berikut ini hal yang membuat pelari estafet didiskualifikasi, KECUALI ....",o:["Memberikan tongkat di dalam zona pergantian","Menghalangi lintasan lawan","Pelari I mencuri start","Salah menerima dan salah memberikan tongkat"],e:"Penyebab diskualifikasi menurut catatan: tongkat jatuh, salah menerima dan memberikan, menghalangi lintasan lawan, dan pelari I mencuri start. Memberikan tongkat di dalam zona justru cara yang benar."},
+{t:"est",q:"Pada lintasan lari estafet 4 × 100 m, pelari yang berlari di bagian tikungan adalah ....",o:["Pelari I dan pelari III","Pelari II dan pelari IV","Pelari I dan pelari II","Pelari III dan pelari IV"],e:"Pelari I berlari di tikungan pertama, pelari II di lintasan lurus, pelari III di tikungan kedua, dan pelari IV di lintasan lurus menuju finis."},
+{t:"est",q:"Cara menerima tongkat tanpa menoleh ke belakang (non-visual) biasanya digunakan pada nomor ....",o:["4 × 100 m","4 × 400 m","Lari maraton","Lari gawang"],e:"Non-visual dipakai pada 4 × 100 m karena lebih cepat. Visual (menoleh) dipakai pada 4 × 400 m karena pelari pemberi sudah lelah."},
+// ===== BOLA KASTI =====
+{t:"kas",q:"Permainan bola kasti termasuk jenis permainan ....",o:["Bola kecil","Bola besar","Net","Raket"],e:"Menurut catatan, bola kasti adalah permainan bola kecil yang dimainkan oleh dua regu (regu pemukul dan regu penjaga)."},
+{t:"kas",q:"Berikut yang termasuk teknik dasar permainan bola kasti, KECUALI ....",o:["Menggiring bola","Memukul","Menghindar","Strategi"],e:"Teknik dasar bola kasti di catatan: memukul, menangkap, melempar, berlari, menghindar, dan strategi. Menggiring bola adalah teknik sepak bola atau bola basket."},
+{t:"kas",q:"Lemparan bola kasti yang bolanya bergulir di permukaan tanah disebut lemparan ....",o:["Menyusur tanah/menggelinding","Melambung","Mendatar","Dari atas kepala"],e:"Teknik melempar bola kasti: lemparan melambung, lemparan mendatar, lemparan menyusur tanah (menggelinding), dan lemparan dari bawah."},
+{t:"kas",q:"Lemparan yang arah bolanya tinggi melengkung di udara, misalnya untuk mengoper jarak jauh, disebut lemparan ....",o:["Melambung","Menyusur tanah","Mendatar","Menggelinding"],e:"Lemparan melambung membuat bola melengkung tinggi di udara, cocok untuk jarak jauh."},
+{t:"kas",q:"Tempat yang digunakan pelari untuk singgah/berhenti sementara setelah memukul bola disebut ....",o:["Tiang hinggap","Ruang pemukul","Garis pukul","Garis belakang"],e:"Pelari berlari ke tiang hinggap. Selama menyentuh tiang hinggap, ia aman dari lemparan bola."},
+{t:"kas",q:"Daerah \"home\" pada lapangan bola kasti, tempat regu pemukul berkumpul dengan aman, disebut ....",o:["Ruang bebas","Ruang pelambung","Tiang hinggap","Garis samping"],e:"Home adalah ruang bebas. Pemukul yang berhasil kembali ke ruang bebas mendapat nilai."},
+{t:"kas",q:"Pemain regu penjaga yang berdiri sejajar di dekat pemukul dan bertugas melambungkan bola kepada pemukul disebut ....",o:["Pelempar (pelambung)","Penjaga tiang hinggap","Kapten","Penjaga garis"],e:"Pada gambar lapangan, pemukul dan pelempar berada di dekat ruang bebas. Pelempar (pelambung) melambungkan bola sesuai permintaan pemukul."},
+{t:"kas",q:"Pemukul memukul bola dengan baik lalu berlari dan langsung kembali ke ruang bebas tanpa berhenti. Nilai yang diperoleh adalah ....",o:["2","1","3","0"],e:"Nilai 2 diberikan bila pemukul kembali ke ruang bebas dengan pukulannya sendiri. Nilai 1 diberikan bila kembali dengan bantuan pukulan teman."},
+{t:"kas",q:"Seorang pelari singgah di tiang hinggap, lalu kembali ke ruang bebas setelah temannya memukul bola. Nilai yang diperoleh adalah ....",o:["1","2","3","Tidak mendapat nilai"],e:"Kembali ke ruang bebas dengan bantuan pukulan teman bernilai 1."},
+{t:"kas",q:"Dalam permainan bola kasti, pemukul terakhir (kapten) mendapat kesempatan memukul sebanyak ....",o:["3 kali","1 kali","2 kali","5 kali"],e:"Setiap pemukul mendapat 1 kali kesempatan, sedangkan pemukul terakhir (kapten) mendapat 3 kali."},
+{t:"kas",q:"Pergantian regu (pemukul menjadi penjaga) terjadi apabila ....",o:["Pelari terkena lemparan bola dari regu penjaga","Pemukul berhasil mendapat nilai 2","Pelari berhasil singgah di tiang hinggap","Bola dipukul melewati garis pukul"],e:"Pergantian terjadi bila pelari terkena lemparan bola, regu penjaga melakukan bola tangkap 3 kali berturut-turut, atau pemukul habis."},
+{t:"kas",q:"Setelah memukul bola, kayu pemukul harus ....",o:["Diletakkan di ruang pemukul","Dibawa berlari ke tiang hinggap","Dilempar ke arah lapangan","Diberikan kepada pelambung"],e:"Kayu pemukul harus diletakkan di ruang pemukul. Membuang atau melempar kayu pemukul termasuk pelanggaran."},
+// ===== LEMPAR LEMBING =====
+{t:"lem",q:"Lempar lembing merupakan cabang olahraga atletik nomor ....",o:["Lempar","Lari","Lompat","Jalan cepat"],e:"Lempar lembing adalah cabang atletik nomor lempar: atlet melempar lembing sejauh mungkin."},
+{t:"lem",q:"Panjang lembing untuk putra (L) menurut catatan adalah ....",o:["2,6 – 2,7 m","2,2 – 2,3 m","1,8 – 2,0 m","3,0 – 3,2 m"],e:"Lembing putra panjangnya 2,6–2,7 m dengan berat 800 g. Lembing putri panjangnya 2,2–2,3 m dengan berat 600 g."},
+{t:"lem",q:"Berat lembing untuk putri (P) adalah ....",o:["600 gram","800 gram","400 gram","1.000 gram"],e:"Berat lembing putri 600 g, sedangkan putra 800 g."},
+{t:"lem",q:"Gaya pegangan lembing yang dilakukan seperti berjabat tangan adalah gaya ....",o:["Amerika","Finlandia","V / catut","Australia"],e:"Gaya Amerika: lembing dipegang seperti berjabat tangan, dengan ibu jari dan jari telunjuk di belakang lilitan."},
+{t:"lem",q:"Ciri gaya pegangan Finlandia pada lempar lembing adalah ....",o:["Jari telunjuk lurus","Lembing dijepit jari telunjuk dan tengah","Dipegang seperti berjabat tangan","Dipegang dengan dua tangan"],e:"Gaya Finlandia: jari telunjuk diluruskan sepanjang badan lembing, sedangkan ibu jari dan jari tengah berada di belakang lilitan."},
+{t:"lem",q:"Gaya pegangan lembing dengan jari telunjuk dan jari tengah membentuk huruf V untuk menjepit lembing disebut gaya ....",o:["V / catut","Amerika","Finlandia","Jabat tangan"],e:"Gaya V/catut (tang): lembing dijepit di antara jari telunjuk dan jari tengah yang membentuk huruf V."},
+{t:"lem",q:"Urutan teknik dasar lempar lembing yang benar adalah ....",o:["Awalan → meluruskan lembing ke belakang dengan langkah menyamping → melempar","Melempar → awalan → meluruskan lembing","Meluruskan lembing → melempar → awalan","Awalan → melempar → meluruskan lembing ke belakang"],e:"Menurut catatan: (1) awalan, berlari kecil dengan lembing diangkat ke atas; (2) meluruskan lembing ke belakang diikuti langkah menyamping; (3) melemparkan lembing sejauh mungkin tanpa melewati garis."},
+{t:"lem",q:"Dalam peraturan lempar lembing, setiap pelempar mendapat kesempatan melempar sebanyak ....",o:["3 kali","1 kali","2 kali","5 kali"],e:"Peraturan di catatan: kesempatan lempar 3 kali."},
+{t:"lem",q:"Lemparan lembing dinyatakan sah apabila ....",o:["Lembing membekas di tanah dan pelempar tidak melewati batas garis","Lembing jatuh rata dengan badannya terlebih dahulu","Pelempar melewati garis setelah melempar","Lembing jatuh di luar sektor lemparan"],e:"Lembing wajib membekas di tanah (mata lembing jatuh lebih dulu di dalam sektor) dan pelempar tidak boleh melewati batas garis."},
+{t:"lem",q:"Fungsi bendera merah dan putih dalam perlombaan lempar lembing adalah ....",o:["Menentukan lemparan sah atau tidak sah","Tanda mulai berlari awalan","Mengukur jarak lemparan","Menandai pelempar terbaik"],e:"Bendera putih menandakan lemparan sah, bendera merah tidak sah. Untuk mengukur jarak digunakan meteran."}
+];
+// acak posisi opsi secara tetap (seeded)
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+Q.forEach((it,i)=>{const r=rng(1000+i*37);const idx=[0,1,2,3];for(let k=3;k>0;k--){const j=Math.floor(r()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]]}it.opts=idx.map(x=>it.o[x]);it.ans=idx.indexOf(0)});
+const L="ABCD";
+const KEY={
+ trad:["Pengertian: dimainkan di suatu daerah sesuai kebudayaan & adat istiadat, turun-temurun","Aturan sesuai kesepakatan; manfaat: kerja sama, sportivitas","Petak umpet: hompimpa/suit, \"hong\", yang pertama tertangkap jadi penjaga","Pecah piring: bola + genting, robohkan lalu susun, terkena bola = mati","Gobak sodor: 15 × 9 m, 6 petak, penjaga garis tengah = sodor","Betengan: menang bila menyentuh benteng lawan"],
+ est:["Atletik nomor lari, beregu, 4 pelari","Jarak: 4 × 100, 4 × 400, 5 × 80, 8 × 50, 10 × 10 m","Tongkat ± 30 cm, dipegang di ujung bawah","Dari atas: telapak penerima ke atas; dari bawah: ke bawah","Pelari I start jongkok (tangan kanan); lainnya start melayang","Diskualifikasi: tongkat jatuh, salah terima/beri, menghalangi, mencuri start"],
+ kas:["Permainan bola kecil","Teknik dasar: memukul, menangkap, melempar, berlari, menghindar, strategi","Lemparan: melambung, mendatar, menyusur tanah, dari bawah","Ruang bebas (home), tiang hinggap; pemukul & pelempar sejajar","Nilai 2 = pukulan sendiri; nilai 1 = pukulan teman; kapten 3 kali pukul","Ganti regu: terkena bola, tangkap 3x, pemukul habis"],
+ lem:["Atletik nomor lempar","Putra 2,6–2,7 m / 800 g; putri 2,2–2,3 m / 600 g","Gaya: Amerika (jabat tangan), Finlandia (telunjuk lurus), V/catut (menjepit)","Teknik: awalan → luruskan ke belakang + langkah menyamping → lempar","Peraturan: 3x kesempatan, membekas, tidak melewati garis","Bendera merah-putih: sah/tidak; meteran untuk mengukur"]
+};
+const S={cur:0,sel:Array(Q.length).fill(null),checked:Array(Q.length).fill(false),doubt:Array(Q.length).fill(false)};
+const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+  const i=S.cur,it=Q[i];
+  $("qTag").textContent=T[it.t];
+  $("qText").textContent=(i+1)+". "+it.q;
+  $("metaCount").textContent="· Soal "+(i+1)+" dari "+Q.length;
+  const box=$("opts");box.innerHTML="";
+  it.opts.forEach((txt,k)=>{
+    const b=document.createElement("button");b.type="button";b.className="opt";
+    b.innerHTML='<span class="l">'+L[k]+'</span><span>'+esc(txt)+'</span>';
+    if(S.checked[i]){b.disabled=true;if(k===it.ans)b.classList.add("right");else if(k===S.sel[i])b.classList.add("wrong");}
+    else if(S.sel[i]===k)b.classList.add("sel");
+    b.addEventListener("click",()=>{if(S.checked[i])return;S.sel[i]=k;$("warn").innerHTML="";render()});
+    box.appendChild(b);
+  });
+  const fb=$("fb");
+  if(S.checked[i]){const ok=S.sel[i]===it.ans;
+    fb.innerHTML='<div class="feedback '+(ok?"ok":"no")+'"><h3>'+(ok?"Benar!":"Salah")+'</h3>'+
+      (ok?"":"<p>Jawabanmu: <b>"+L[S.sel[i]]+". "+esc(it.opts[S.sel[i]])+"</b></p>")+
+      '<p>Jawaban benar: <b>'+L[it.ans]+'. '+esc(it.opts[it.ans])+'</b></p><p><b>Pembahasan:</b> '+esc(it.e)+'</p></div>';}
+  else fb.innerHTML="";
+  $("prevBtn").disabled=i===0;$("nextBtn").disabled=i===Q.length-1;
+  const db=$("doubtBtn");db.classList.toggle("on",S.doubt[i]);db.textContent=S.doubt[i]?"Ragu-ragu ✓":"Ragu-ragu";db.disabled=S.checked[i];
+  const cb=$("checkBtn");cb.disabled=S.checked[i]||S.sel[i]===null;cb.textContent=S.checked[i]?"Sudah dicek":"Cek Jawaban";
+  const done=S.checked.filter(Boolean).length;$("prog").style.width=(done/Q.length*100)+"%";
+  renderGrid();
+}
+function renderGrid(){
+  const g=$("grid");g.innerHTML="";
+  Q.forEach((it,i)=>{const c=document.createElement("button");c.type="button";c.className="cell";
+    if(S.checked[i])c.classList.add(S.sel[i]===it.ans?"ok":"no");
+    else if(S.doubt[i])c.classList.add("doubt");
+    else if(S.sel[i]!==null)c.classList.add("answered");
+    if(i===S.cur)c.classList.add("cur");
+    c.innerHTML='<span class="num">'+(i+1)+'</span><span class="ans">'+(S.sel[i]!==null?L[S.sel[i]]:"–")+'</span>';
+    c.setAttribute("aria-label","Soal "+(i+1)+(S.sel[i]!==null?", jawaban "+L[S.sel[i]]:", belum dijawab"));
+    c.addEventListener("click",()=>{S.cur=i;$("warn").innerHTML="";render();window.scrollTo({top:0,behavior:"smooth"})});
+    g.appendChild(c);});
+}
+$("startBtn").addEventListener("click",()=>{$("startView").hidden=true;$("quizView").hidden=false;render();});
+$("toggleList").addEventListener("click",()=>{const p=$("listPanel");p.hidden=!p.hidden;$("toggleList").setAttribute("aria-expanded",String(!p.hidden));$("toggleList").textContent=p.hidden?"Daftar Soal":"Tutup Daftar Soal";});
+$("prevBtn").addEventListener("click",()=>{if(S.cur>0){S.cur--;$("warn").innerHTML="";render()}});
+$("nextBtn").addEventListener("click",()=>{if(S.cur<Q.length-1){S.cur++;$("warn").innerHTML="";render()}});
+$("doubtBtn").addEventListener("click",()=>{S.doubt[S.cur]=!S.doubt[S.cur];render()});
+$("checkBtn").addEventListener("click",()=>{if(S.sel[S.cur]===null)return;S.checked[S.cur]=true;S.doubt[S.cur]=false;render();});
+$("finishBtn").addEventListener("click",()=>{
+  const left=Q.map((_,i)=>i).filter(i=>!S.checked[i]);
+  if(left.length===0){showResult();return;}
+  $("warn").innerHTML='<div class="warn"><b>Masih ada '+left.length+' soal yang belum dicek.</b> Soal: '+left.map(i=>i+1).join(", ")+
+   '. Soal yang belum dicek dihitung belum dijawab.<div class="row"><button class="b" type="button" id="wBack">Kembali mengerjakan</button><button class="b finish" type="button" id="wGo" style="margin-left:0">Tetap selesai</button></div></div>';
+  $("wBack").onclick=()=>{S.cur=left[0];$("warn").innerHTML="";render()};
+  $("wGo").onclick=showResult;
+});
+function showResult(){
+  const n=Q.length;let ok=0,no=0,skip=0;const per={};
+  Object.keys(T).forEach(k=>per[k]={tot:0,ok:0,wrong:[]});
+  Q.forEach((it,i)=>{per[it.t].tot++;if(!S.checked[i]){skip++;per[it.t].wrong.push(i)}else if(S.sel[i]===it.ans){ok++;per[it.t].ok++}else{no++;per[it.t].wrong.push(i)}});
+  const nilai=Math.round(ok/n*100);
+  const pred=nilai>=90?"Sangat baik! Materi sudah dikuasai.":nilai>=75?"Baik. Ulangi sedikit materi yang masih salah.":nilai>=60?"Cukup. Pelajari lagi materi yang nilainya rendah.":"Perlu belajar lagi. Baca ulang rangkuman dan kunci hafalan, lalu coba lagi.";
+  let h='<div class="card"><div class="lane"></div><div class="eyebrow">Hasil Kuis</div><h1 style="font-size:26px;margin-top:4px">Nilai kamu: '+nilai+'</h1><p style="margin:4px 0 0;color:var(--muted)">'+pred+'</p>'+
+   '<div class="score"><div class="stat ok"><b>'+ok+'</b><span>Benar</span></div><div class="stat no"><b>'+no+'</b><span>Salah</span></div><div class="stat"><b>'+skip+'</b><span>Belum dijawab/dicek</span></div><div class="stat"><b>'+n+'</b><span>Jumlah soal</span></div></div></div>';
+  h+='<section><h2>Evaluasi per Materi</h2>';
+  Object.keys(T).forEach(k=>{const p=per[k];const pc=Math.round(p.ok/p.tot*100);const col=pc>=75?"var(--go)":pc>=60?"var(--doubt)":"var(--bad)";
+    const msg=pc>=90?"Sudah dikuasai dengan sangat baik.":pc>=75?"Sudah baik, perhatikan soal yang salah.":pc>=60?"Cukup, ulangi poin-poin penting di bawah.":"Belum dikuasai. Pelajari lagi poin-poin penting di bawah.";
+    h+='<div class="topic"><div class="hd"><b>'+T[k]+'</b><span style="font-variant-numeric:tabular-nums">'+p.ok+' / '+p.tot+' benar ('+pc+'%)</span></div><div class="bar"><i style="width:'+pc+'%;background:'+col+'"></i></div><div style="font-size:14px">'+msg+
+      (p.wrong.length?' Soal yang perlu diulang: <b>'+p.wrong.map(i=>i+1).join(", ")+'</b>.':'')+'</div><div style="font-size:13.5px;margin-top:6px;font-weight:600">Poin penting:</div><ul style="font-size:13.5px">'+KEY[k].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>';});
+  h+='</section><section><h2>Pembahasan Semua Soal</h2>';
+  Q.forEach((it,i)=>{const st=!S.checked[i]?"skip":(S.sel[i]===it.ans?"ok":"no");
+    h+='<div class="rv '+st+'"><span class="status '+st+'">'+(st==="ok"?"Benar":st==="no"?"Salah":"Belum dijawab")+'</span> <span class="small">· '+T[it.t]+'</span><div class="q">'+(i+1)+'. '+esc(it.q)+'</div>'+
+      '<div class="small">Jawabanmu: <b>'+(S.sel[i]!==null&&S.checked[i]?L[S.sel[i]]+". "+esc(it.opts[S.sel[i]]):"–")+'</b></div>'+
+      '<div class="small">Jawaban benar: <b>'+L[it.ans]+'. '+esc(it.opts[it.ans])+'</b></div><div class="exp"><b>Pembahasan:</b> '+esc(it.e)+'</div></div>';});
+  h+='</section><div style="margin-top:22px"><button class="btn-go" type="button" id="again">ULANGI KUIS</button></div>';
+  $("quizView").hidden=true;const r=$("resultView");r.innerHTML=h;r.hidden=false;window.scrollTo({top:0});
+  $("again").onclick=()=>{S.cur=0;S.sel.fill(null);S.checked.fill(false);S.doubt.fill(false);r.hidden=true;$("startView").hidden=false;$("listPanel").hidden=true;$("toggleList").textContent="Daftar Soal";window.scrollTo({top:0})};
+}
+</script>
+
+</body></html>
